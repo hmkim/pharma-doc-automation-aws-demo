@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code preserving the package structure
+COPY . /app/webapp/backend/
+
+# Create the webapp package init so Python treats it as a package
+RUN touch /app/webapp/__init__.py
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "webapp.backend.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

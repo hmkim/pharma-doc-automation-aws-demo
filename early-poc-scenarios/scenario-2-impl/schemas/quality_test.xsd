@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="QualityTestReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ReportInfo" minOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ReportID" type="xs:string"/>
+              <xs:element name="ProductName" type="xs:string"/>
+              <xs:element name="LotNumber" type="xs:string" minOccurs="0"/>
+              <xs:element name="ManufactureDate" type="xs:string" minOccurs="0"/>
+              <xs:element name="TestDate" type="xs:string" minOccurs="0"/>
+              <xs:element name="Tester" type="xs:string" minOccurs="0"/>
+              <xs:element name="Approver" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="TestResults" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TestItem" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="Specification" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Result" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Judgment" type="xs:string" minOccurs="0"/>
+                    <xs:element name="TestMethod" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="RawMaterialInspection" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Material" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="Supplier" type="xs:string" minOccurs="0"/>
+                    <xs:element name="LotNumber" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Specification" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Result" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Judgment" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="OverallJudgment" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Result" type="xs:string" minOccurs="0"/>
+              <xs:element name="Remarks" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+      <xs:attribute name="created_date" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

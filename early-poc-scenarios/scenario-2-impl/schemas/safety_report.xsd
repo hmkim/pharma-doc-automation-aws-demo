@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="SafetyReport">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ReportInfo" minOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="StudyID" type="xs:string"/>
+              <xs:element name="ReportType" type="xs:string" minOccurs="0"/>
+              <xs:element name="DrugName" type="xs:string" minOccurs="0"/>
+              <xs:element name="ReportingPeriod" type="xs:string" minOccurs="0"/>
+              <xs:element name="ReportDate" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="ExecutiveSummary" type="xs:string" minOccurs="0"/>
+
+        <xs:element name="StudyPopulation" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TotalSubjects" type="xs:string" minOccurs="0"/>
+              <xs:element name="TestGroupN" type="xs:string" minOccurs="0"/>
+              <xs:element name="ControlGroupN" type="xs:string" minOccurs="0"/>
+              <xs:element name="MeanExposureDuration" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="AdverseEvents" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="OverallIncidence" type="xs:string" minOccurs="0"/>
+              <xs:element name="BySOC" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SOC" maxOccurs="unbounded" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Name" type="xs:string"/>
+                          <xs:element name="TestGroupRate" type="xs:string" minOccurs="0"/>
+                          <xs:element name="ControlGroupRate" type="xs:string" minOccurs="0"/>
+                          <xs:element name="PreferredTerms" type="xs:string" minOccurs="0"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="SeriousAdverseEvents" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SAE" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="SubjectID" type="xs:string"/>
+                    <xs:element name="Group" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Event" type="xs:string"/>
+                    <xs:element name="Severity" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Causality" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Outcome" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="LaboratoryFindings" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Parameter" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="BaselineValue" type="xs:string" minOccurs="0"/>
+                    <xs:element name="EndValue" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Change" type="xs:string" minOccurs="0"/>
+                    <xs:element name="ClinicalSignificance" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="VitalSigns" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Parameter" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="BaselineValue" type="xs:string" minOccurs="0"/>
+                    <xs:element name="EndValue" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Change" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="Conclusion" type="xs:string" minOccurs="0"/>
+
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+      <xs:attribute name="created_date" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

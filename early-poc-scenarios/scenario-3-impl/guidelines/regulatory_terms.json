@@ -1,0 +1,139 @@
+{
+  "terms": {
+    "adverse_event": {
+      "en": "Adverse Event",
+      "ko": "이상반응",
+      "abbreviation": "AE",
+      "definition": "임상시험용 의약품을 투여 받은 피험자에게 발생한 바람직하지 않고 의도되지 않은 징후, 증상 또는 질병"
+    },
+    "serious_adverse_event": {
+      "en": "Serious Adverse Event",
+      "ko": "중대한 이상반응",
+      "abbreviation": "SAE",
+      "definition": "사망, 생명에 대한 위협, 입원 또는 입원 기간 연장, 지속적 또는 중대한 장애/기능 저하, 선천적 기형을 초래하는 이상반응"
+    },
+    "efficacy": {
+      "en": "Efficacy",
+      "ko": "유효성",
+      "definition": "의약품이 이상적인 조건에서 질병의 진단, 치료, 경감, 처치 또는 예방에 효과가 있는 정도"
+    },
+    "safety": {
+      "en": "Safety",
+      "ko": "안전성",
+      "definition": "의약품 사용과 관련된 유해 효과의 부재 또는 허용 가능한 수준"
+    },
+    "primary_endpoint": {
+      "en": "Primary Endpoint",
+      "ko": "1차 평가변수",
+      "definition": "임상시험의 주요 목적을 평가하기 위한 가장 중요한 변수"
+    },
+    "secondary_endpoint": {
+      "en": "Secondary Endpoint",
+      "ko": "2차 평가변수",
+      "definition": "1차 평가변수를 보완하여 추가적인 유효성 또는 안전성 정보를 제공하는 변수"
+    },
+    "intention_to_treat": {
+      "en": "Intention-to-Treat",
+      "ko": "치료 의향 분석",
+      "abbreviation": "ITT",
+      "definition": "무작위배정된 모든 피험자를 배정된 군에 따라 분석하는 방법"
+    },
+    "per_protocol": {
+      "en": "Per-Protocol",
+      "ko": "프로토콜 순응 분석",
+      "abbreviation": "PP",
+      "definition": "프로토콜을 충실히 준수한 피험자만을 대상으로 분석하는 방법"
+    },
+    "randomization": {
+      "en": "Randomization",
+      "ko": "무작위배정",
+      "definition": "피험자를 치료군에 배정하는 과정에서 편향을 줄이기 위해 확률적 방법을 사용하는 것"
+    },
+    "double_blind": {
+      "en": "Double-blind",
+      "ko": "이중눈가림",
+      "definition": "피험자와 시험자 모두 배정된 치료를 모르는 시험 설계"
+    },
+    "placebo": {
+      "en": "Placebo",
+      "ko": "위약",
+      "definition": "활성 성분이 없는 시험용 대조 제제"
+    },
+    "active_comparator": {
+      "en": "Active Comparator",
+      "ko": "활성 대조약",
+      "definition": "시험약의 효과를 비교하기 위해 사용되는 허가된 의약품"
+    },
+    "informed_consent": {
+      "en": "Informed Consent",
+      "ko": "동의서",
+      "abbreviation": "IC",
+      "definition": "피험자가 임상시험에 자발적으로 참여하겠다는 의사를 서면으로 확인한 문서"
+    },
+    "good_clinical_practice": {
+      "en": "Good Clinical Practice",
+      "ko": "임상시험 관리기준",
+      "abbreviation": "GCP",
+      "definition": "임상시험의 계획, 수행, 기록 및 보고에 대한 국제적 윤리적, 과학적 품질 기준"
+    },
+    "common_technical_document": {
+      "en": "Common Technical Document",
+      "ko": "공통기술문서",
+      "abbreviation": "CTD",
+      "definition": "ICH에서 제정한 의약품 허가 신청을 위한 표준 문서 형식"
+    },
+    "new_drug_application": {
+      "en": "New Drug Application",
+      "ko": "신약허가신청",
+      "abbreviation": "NDA",
+      "definition": "새로운 의약품의 시판을 위한 규제 기관 허가 신청"
+    },
+    "hypertension": {
+      "en": "Hypertension",
+      "ko": "고혈압",
+      "definition": "안정 시 수축기혈압 140mmHg 이상 또는 이완기혈압 90mmHg 이상인 상태"
+    },
+    "essential_hypertension": {
+      "en": "Essential Hypertension",
+      "ko": "본태성 고혈압",
+      "definition": "특정 원인 질환이 밝혀지지 않은 고혈압으로, 전체 고혈압의 약 90-95%를 차지"
+    },
+    "calcium_channel_blocker": {
+      "en": "Calcium Channel Blocker",
+      "ko": "칼슘채널차단제",
+      "abbreviation": "CCB",
+      "definition": "혈관 평활근 세포의 칼슘 유입을 차단하여 혈관을 이완시키는 항고혈압제"
+    },
+    "angiotensin_receptor_blocker": {
+      "en": "Angiotensin II Receptor Blocker",
+      "ko": "안지오텐신 II 수용체 차단제",
+      "abbreviation": "ARB",
+      "definition": "안지오텐신 II의 AT1 수용체 결합을 차단하여 혈압을 낮추는 항고혈압제"
+    }
+  },
+  "document_sections": {
+    "module_2_5": {
+      "title_ko": "임상 개요",
+      "title_en": "Clinical Overview",
+      "sections": {
+        "2.5.1": "제품 개발 근거 (Product Development Rationale)",
+        "2.5.2": "생물약제학 개요 (Overview of Biopharmaceutics)",
+        "2.5.3": "임상약리학 개요 (Overview of Clinical Pharmacology)",
+        "2.5.4": "유효성 개요 (Overview of Efficacy)",
+        "2.5.5": "안전성 개요 (Overview of Safety)",
+        "2.5.6": "유익성 및 위해성 결론 (Benefits and Risks Conclusions)"
+      }
+    },
+    "module_2_7": {
+      "title_ko": "임상 요약서",
+      "title_en": "Clinical Summary",
+      "sections": {
+        "2.7.1": "생물약제학 요약 (Summary of Biopharmaceutic Studies)",
+        "2.7.2": "임상약리학 요약 (Summary of Clinical Pharmacology Studies)",
+        "2.7.3": "임상 유효성 요약 (Summary of Clinical Efficacy)",
+        "2.7.4": "임상 안전성 요약 (Summary of Clinical Safety)",
+        "2.7.5": "참고문헌 (References)"
+      }
+    }
+  }
+}

@@ -1,0 +1,325 @@
+<mxfile host="app.diagrams.net" modified="2026-04-20T00:00:00.000Z" agent="Claude Code" version="24.0.0" type="device">
+  <diagram id="pharma-doc-automation" name="AWS Architecture">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Title -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="title" value="&lt;b&gt;AI 문서 자동화 PoC — AWS 아키텍처&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="700" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Account A Label -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="account-a-box" value="&lt;b&gt;Account A — Demo / 배포 계정&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;fontSize=16;fontStyle=1;align=center;strokeWidth=3;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1360" height="920" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- User / Browser -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="user" value="" style="shape=mxgraph.aws4.user;fillColor=#232F3E;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="400" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="user-label" value="사용자 (Browser)" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="44" y="455" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Edge Zone: CloudFront + WAF -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="edge-zone" value="Edge (us-east-1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=14;fontStyle=1;align=center;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="220" y="220" width="240" height="480" as="geometry" />
+        </mxCell>
+
+        <mxCell id="waf" value="" style="shape=mxgraph.aws4.waf;fillColor=#DD344C;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="290" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="waf-label" value="AWS WAF&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Rate Limit&lt;br&gt;+ Managed Rules&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="275" y="345" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cloudfront" value="" style="shape=mxgraph.aws4.cloudfront;fillColor=#8C4FFF;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="460" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cf-label" value="CloudFront&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;HTTPS + SPA Fallback&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="270" y="515" width="130" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- S3 Frontend Bucket -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="s3-frontend" value="" style="shape=mxgraph.aws4.s3;fillColor=#3F8624;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="620" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-frontend-label" value="S3 — React SPA&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;(OAC)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="272" y="675" width="126" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Cognito -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="cognito" value="" style="shape=mxgraph.aws4.cognito;fillColor=#DD344C;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="600" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="cognito-label" value="Cognito&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;User Pool + JWT&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="44" y="655" width="120" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- VPC -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="vpc" value="VPC — 2 AZ, NAT Gateway" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontSize=14;fontStyle=1;align=center;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="540" y="220" width="560" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- Public Subnet -->
+        <mxCell id="subnet-public" value="Public Subnet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f4ea;strokeColor=#82b366;verticalAlign=top;fontSize=12;fontStyle=1;align=center;strokeWidth=2;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="270" width="260" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="alb" value="" style="shape=mxgraph.aws4.application_load_balancer;fillColor=#8C4FFF;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="590" y="320" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="alb-label" value="ALB&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;CF IP 제한&lt;br&gt;+ X-Origin-Verify&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="555" y="372" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nat" value="" style="shape=mxgraph.aws4.nat_gateway;fillColor=#8C4FFF;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="730" y="320" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="nat-label" value="NAT GW" style="text;html=1;align=center;verticalAlign=top;fontSize=10;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="714" y="372" width="80" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Private Subnet -->
+        <mxCell id="subnet-private" value="Private Subnet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF7FF;strokeColor=#6c8ebf;verticalAlign=top;fontSize=12;fontStyle=1;align=center;strokeWidth=2;dashed=1;dashPattern=8 8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="510" width="520" height="310" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fargate" value="" style="shape=mxgraph.aws4.fargate;fillColor=#ED7100;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="606" y="570" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="fargate-label" value="ECS Fargate&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;FastAPI&lt;br&gt;1 vCPU / 3GB&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="570" y="630" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Pipeline Labels inside Private Subnet -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="pipelines-box" value="&lt;b&gt;Pipelines&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;① 불순물 추출·Word&lt;br&gt;② 공정흐름도·Word&lt;br&gt;③ 안정성 해석·고찰&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="555" width="150" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sse-box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&lt;b&gt;SSE 진행률&lt;/b&gt;&lt;br&gt;15초 keepalive ping&lt;br&gt;→ CloudFront 60s timeout 대응&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="650" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="presign-box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&lt;b&gt;Presigned URL Upload&lt;/b&gt;&lt;br&gt;Client → S3 직접 업로드&lt;br&gt;(6MB 제한 우회)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9;align=center;verticalAlign=middle;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="715" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- AWS Managed Services (Account A) -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="services-zone" value="AWS Managed Services (Account A)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#7986CB;verticalAlign=top;fontSize=13;fontStyle=1;align=center;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="220" width="220" height="480" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bedrock" value="" style="shape=mxgraph.aws4.bedrock;fillColor=#01A88D;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="290" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="bedrock-label" value="Amazon Bedrock&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Claude Sonnet&lt;br&gt;AI 추출 / 고찰 생성&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="345" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3-session" value="" style="shape=mxgraph.aws4.s3;fillColor=#3F8624;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="440" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-session-label" value="S3 Session Bucket&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;1일 Lifecycle&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="495" width="140" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ssm" value="" style="shape=mxgraph.aws4.parameter_store;fillColor=#E7157B;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="570" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm-label" value="SSM Parameter Store&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Origin Verify Secret&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="625" width="150" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sts" value="" style="shape=mxgraph.aws4.sts;fillColor=#DD344C;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="700" width="50" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sts-label" value="AWS STS&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;AssumeRole&lt;br&gt;(55분 갱신)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="755" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Account B — Marketplace (Cross-Account) -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="account-b-box" value="&lt;b&gt;Account B — Marketplace 계정&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#c62828;verticalAlign=top;fontSize=16;fontStyle=1;align=center;strokeWidth=3;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="80" width="400" height="920" as="geometry" />
+        </mxCell>
+
+        <mxCell id="account-b-iam-zone" value="IAM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9cc;strokeColor=#d6b656;verticalAlign=top;fontSize=13;fontStyle=1;align=center;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="340" width="320" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="role-b" value="" style="shape=mxgraph.aws4.role;fillColor=#DD344C;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="400" width="55" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="role-b-label" value="IAM Role&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;SageMakerCrossAccountInvoke&lt;br&gt;&lt;br&gt;Trust Policy:&lt;br&gt;Account A ECS Task Role&lt;br&gt;&lt;br&gt;Policy:&lt;br&gt;sagemaker:InvokeEndpoint&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1590" y="460" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="account-b-sagemaker-zone" value="SageMaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f5e9;strokeColor=#388e3c;verticalAlign=top;fontSize=13;fontStyle=1;align=center;strokeWidth=2;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="610" width="320" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sagemaker-b" value="" style="shape=mxgraph.aws4.sagemaker;fillColor=#01A88D;fontColor=#232F3E;strokeColor=none;html=1;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="670" width="55" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sagemaker-b-label" value="SageMaker Endpoint&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;Upstage Document Parse&lt;br&gt;(ml.g5.xlarge)&lt;br&gt;&lt;br&gt;HTML 출력 → 테이블 구조 보존&lt;br&gt;PDF 5p 분할 호출 (6MB 제한)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1570" y="730" width="210" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Cross-Account Boundary -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="boundary-line" value="" style="shape=mxgraph.flowchart.annotation_1;html=1;align=center;verticalAlign=middle;fontSize=12;rotation=-90;strokeColor=#c62828;strokeWidth=3;fillColor=none;dashed=1;dashPattern=12 8;" vertex="1" parent="1">
+          <mxGeometry x="1415" y="290" width="50" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-label" value="&lt;font color=&quot;#c62828&quot;&gt;&lt;b&gt;Cross-Account Boundary&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#c62828;rotation=-90;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="480" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Edges -->
+        <!-- ══════════════════════════════════════════════ -->
+
+        <!-- User → WAF -->
+        <mxCell id="e-user-waf" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#CC0000;fontColor=#CC0000;fontSize=10;html=1;" edge="1" source="user" target="waf" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- WAF → CloudFront -->
+        <mxCell id="e-waf-cf" value="" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#CC0000;html=1;" edge="1" source="waf" target="cloudfront" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CloudFront → S3 Frontend (default /*) -->
+        <mxCell id="e-cf-s3" value="/* → SPA" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#3F8624;fontColor=#3F8624;fontSize=10;html=1;" edge="1" source="cloudfront" target="s3-frontend" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- CloudFront → ALB (/api/*) -->
+        <mxCell id="e-cf-alb" value="/api/* →" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#8C4FFF;fontColor=#8C4FFF;fontSize=10;html=1;" edge="1" source="cloudfront" target="alb" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="485" />
+              <mxPoint x="490" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALB → Fargate -->
+        <mxCell id="e-alb-fargate" value="HTTP:8000" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#ED7100;fontColor=#ED7100;fontSize=10;html=1;" edge="1" source="alb" target="fargate" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Fargate → Bedrock -->
+        <mxCell id="e-fg-bedrock" value="InvokeModel" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#01A88D;fontColor=#01A88D;fontSize=10;html=1;dashed=1;" edge="1" source="fargate" target="bedrock" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="598" />
+              <mxPoint x="1130" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Fargate → S3 Session -->
+        <mxCell id="e-fg-s3" value="R/W" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#3F8624;fontColor=#3F8624;fontSize=10;html=1;" edge="1" source="fargate" target="s3-session" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1140" y="610" />
+              <mxPoint x="1140" y="465" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Fargate → STS AssumeRole -->
+        <mxCell id="e-fg-sts" value="AssumeRole" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#DD344C;fontColor=#DD344C;fontSize=10;html=1;dashed=1;" edge="1" source="fargate" target="sts" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="620" />
+              <mxPoint x="1120" y="725" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- STS → IAM Role (Account B) — cross-account -->
+        <mxCell id="e-sts-role" value="&lt;font style=&quot;font-size:9px&quot;&gt;Temp Credentials&lt;br&gt;(3600초 TTL, 55분 갱신)&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#c62828;fontColor=#c62828;fontSize=10;html=1;dashed=1;dashPattern=6 4;" edge="1" source="sts" target="role-b" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1460" y="725" />
+              <mxPoint x="1460" y="428" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- IAM Role → SageMaker (Account B) -->
+        <mxCell id="e-role-sm" value="InvokeEndpoint" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#01A88D;fontColor=#01A88D;fontSize=10;html=1;" edge="1" source="role-b" target="sagemaker-b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- User → Cognito (JWT) -->
+        <mxCell id="e-user-cognito" value="JWT 인증" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=2;strokeColor=#DD344C;fontColor=#DD344C;fontSize=10;html=1;dashed=1;" edge="1" source="user" target="cognito" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Presigned Upload: User → S3 Session direct -->
+        <mxCell id="e-presign" value="&lt;font style=&quot;font-size:9px&quot;&gt;Presigned PUT&lt;br&gt;(파일 업로드)&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;strokeWidth=1;strokeColor=#3F8624;fontColor=#3F8624;fontSize=9;html=1;dashed=1;dashPattern=4 4;" edge="1" source="user" target="s3-session" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="104" y="1010" />
+              <mxPoint x="1255" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Traffic Legend -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="legend" value="&lt;b&gt;Traffic Legend&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;━ &lt;font color=&quot;#CC0000&quot;&gt;빨강&lt;/font&gt; : HTTPS 인바운드 (User → CloudFront)&lt;br&gt;━ &lt;font color=&quot;#8C4FFF&quot;&gt;보라&lt;/font&gt; : /api/* 라우팅 (CloudFront → ALB)&lt;br&gt;━ &lt;font color=&quot;#ED7100&quot;&gt;주황&lt;/font&gt; : ALB → Fargate (HTTP:8000)&lt;br&gt;┄ &lt;font color=&quot;#01A88D&quot;&gt;초록 점선&lt;/font&gt; : AWS 서비스 호출 (Bedrock, SageMaker)&lt;br&gt;━ &lt;font color=&quot;#3F8624&quot;&gt;녹색&lt;/font&gt; : S3 접근 (SPA, Session R/W)&lt;br&gt;┄ &lt;font color=&quot;#DD344C&quot;&gt;빨강 점선&lt;/font&gt; : Cognito JWT / STS AssumeRole&lt;br&gt;┄ &lt;font color=&quot;#c62828&quot;&gt;진빨강&lt;/font&gt; : Cross-Account 임시 자격증명&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontSize=11;align=left;verticalAlign=top;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1060" width="420" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Security / Network Notes -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="sec-notes" value="&lt;b&gt;보안 레이어&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;• WAF: Rate Limit 500/5min + AWS CommonRuleSet&lt;br&gt;• ALB SG: CloudFront Prefix List IP만 허용&lt;br&gt;• X-Origin-Verify: CF→ALB 커스텀 헤더 (SSM 저장)&lt;br&gt;• Cognito JWT: 모든 API 엔드포인트 인증&lt;br&gt;• CORS: CloudFront 도메인만 허용&lt;br&gt;• S3: Block All Public Access + OAC&lt;br&gt;• Cross-Account: Trust Policy + 최소 권한 (InvokeEndpoint)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9cc;strokeColor=#d6b656;fontSize=11;align=left;verticalAlign=top;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1060" width="420" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Architecture Notes -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="arch-notes" value="&lt;b&gt;주요 설계&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;• SSE Keepalive: 15초 ping → CloudFront 60s timeout 대응&lt;br&gt;• Presigned URL Upload: 6MB 제한 우회 (Client→S3 직접)&lt;br&gt;• Cross-Account SageMaker: STS AssumeRole (lazy singleton)&lt;br&gt;  → 3600초 TTL, 55분마다 자동 갱신&lt;br&gt;• SageMaker 6MB: PDF 5페이지 분할 호출&lt;br&gt;• Pipeline: asyncio + run_in_executor (blocking I/O)&lt;br&gt;• Dual-mode: local (파일시스템) / fargate (S3+Cognito)&lt;br&gt;• ALB idle timeout: 300초 (SSE 장시간 연결 유지)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7986CB;fontSize=11;align=left;verticalAlign=top;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1060" width="420" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════ -->
+        <!-- Cross-Account Flow Notes -->
+        <!-- ══════════════════════════════════════════════ -->
+        <mxCell id="cross-account-notes" value="&lt;b&gt;Cross-Account SageMaker 호출 흐름&lt;/b&gt;&lt;hr&gt;&lt;font style=&quot;font-size:10px&quot;&gt;① ECS Task Role (Account A) → STS AssumeRole 호출&lt;br&gt;② STS가 Account B의 IAM Role Trust Policy 확인&lt;br&gt;③ 임시 자격증명 반환 (3600초 TTL)&lt;br&gt;④ 임시 자격증명으로 sagemaker-runtime 클라이언트 생성&lt;br&gt;⑤ InvokeEndpoint로 Upstage Document Parse 호출&lt;br&gt;⑥ Lazy Singleton: 55분(3300초)마다 자격증명 갱신&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#c62828;fontSize=11;align=left;verticalAlign=top;strokeWidth=2;spacingLeft=8;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="1060" width="420" height="200" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

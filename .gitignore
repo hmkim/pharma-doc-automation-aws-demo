@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Build artifacts
+webapp/frontend/dist/
+webapp/infra/cdk.out/
+webapp/infra/cdk.context.json
+
+# Environment / secrets
+.env
+.env.local
+.env.production
+webapp/frontend/.env
+webapp/frontend/.env.local
+webapp/frontend/.env.production
+
+# Customer proprietary documents
+송부용 파일/
+송부용 파일/
+
+# Early PoC scenario data & generated outputs (sample customer-like data)
+early-poc-scenarios/scenario-2-impl/data/
+early-poc-scenarios/scenario-3-impl/data/
+early-poc-scenarios/scenario-3-impl/outputs/
+
+# Local MCP / tooling config
+.mcp.json
+
+# Output files derived from customer documents
+output/
+ocr-test/results/
+ocr-test/preview/
+ocr-test/docparse_*.json
+ocr-test/ocr_result_*.txt
+ocr-test/ocr_page_stats.json
+ocr-test/claude_raw_response.txt
+ocr-test/extracted_process_data.json
+
+# Claude Code / OMC session state
+.claude/
+.omc/
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+~$*
+
+# IDE
+.vscode/
+.idea/
+
+# Large screenshots at root (not code)
+pic4.png
+pic5.png
+Task1_result_example.png
+
+# Word template outputs (customer-specific)
+webapp/backend/templates/
+templates/

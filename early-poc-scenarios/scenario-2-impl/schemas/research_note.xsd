@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="ResearchNote">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="ExperimentInfo" minOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ExperimentID" type="xs:string"/>
+              <xs:element name="Title" type="xs:string"/>
+              <xs:element name="Date" type="xs:string" minOccurs="0"/>
+              <xs:element name="Researcher" type="xs:string" minOccurs="0"/>
+              <xs:element name="Lab" type="xs:string" minOccurs="0"/>
+              <xs:element name="Purpose" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="Materials" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Material" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="Quantity" type="xs:string" minOccurs="0"/>
+                    <xs:element name="Supplier" type="xs:string" minOccurs="0"/>
+                    <xs:element name="LotNumber" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="Methods" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Procedure" type="xs:string" minOccurs="0"/>
+              <xs:element name="Equipment" maxOccurs="unbounded" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Name" type="xs:string"/>
+                    <xs:element name="Model" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="Results" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ObservationTable" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Row" maxOccurs="unbounded" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="TimePoint" type="xs:string"/>
+                          <xs:element name="pH" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Temperature" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Absorbance" type="xs:string" minOccurs="0"/>
+                          <xs:element name="Notes" type="xs:string" minOccurs="0"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="Observations" type="xs:string" minOccurs="0"/>
+
+        <xs:element name="Conclusions" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Summary" type="xs:string" minOccurs="0"/>
+              <xs:element name="NextSteps" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+      <xs:attribute name="version" type="xs:string"/>
+      <xs:attribute name="created_date" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
